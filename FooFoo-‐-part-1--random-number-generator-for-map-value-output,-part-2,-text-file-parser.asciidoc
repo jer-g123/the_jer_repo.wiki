@@ -1,0 +1,107 @@
+package main
+
+import (
+	"fmt"
+	"math/rand"
+	"os"
+	"time"
+)
+
+func main() {
+	rand.Seed(time.Now().UnixNano()) // Seed the random number generator
+	min := 0
+	max := 3
+	dict := make(map[string]int)
+
+	// Loop to assign random values
+	for i := 1; i <= 16; i++ {
+		key := fmt.Sprintf("Data_%d", i)
+		dict[key] = rand.Intn(max-min+1) + min
+	}
+
+	// Create and open the file
+	file, err := os.Create("output1.txt")
+	if err != nil {
+		fmt.Println("Error creating file:", err)
+		return
+	}
+	defer file.Close()
+
+	// Write the contents of the dictionary to the file
+	for key, value := range dict {
+		line := fmt.Sprintf("%s: %v\n", key, value)
+		_, err := file.WriteString(line)
+		if err != nil {
+			fmt.Println("Error writing to file:", err)
+			return
+		}
+	}
+
+	fmt.Println("Dictionary written to output1.txt")
+}
+
+
+
+package main
+
+import (
+	"fmt"
+	"math/rand"
+	"os"
+	"time"
+)
+
+func main() {
+	rand.Seed(time.Now().UnixNano()) // Seed the random number generator
+	min := 0
+	max := 3
+	dict := make(map[string]int)
+
+	// Lists for different value categories
+	var valuesAtTop, valuesMiddle, valuesAtBottom []string
+
+	// Loop to assign random values and categorize them
+	for i := 1; i <= 16; i++ {
+		key := fmt.Sprintf("Data_%d", i)
+		value := rand.Intn(max-min+1) + min
+		dict[key] = value
+
+		// Categorize based on value
+		switch value {
+		case 0, 1:
+			valuesAtTop = append(valuesAtTop, key)
+		case 2:
+			valuesMiddle = append(valuesMiddle, key)
+		case 3:
+			valuesAtBottom = append(valuesAtBottom, key)
+		}
+	}
+
+	// Create and open the file
+	file, err := os.Create("output2.txt")
+	if err != nil {
+		fmt.Println("Error creating file:", err)
+		return
+	}
+	defer file.Close()
+
+	// Function to write a slice of keys to the file
+	writeKeys := func(keys []string) {
+		for _, key := range keys {
+			line := fmt.Sprintf("%s: %v\n", key, dict[key])
+			_, err := file.WriteString(line)
+			if err != nil {
+				fmt.Println("Error writing to file:", err)
+				return
+			}
+		}
+	}
+
+	// Write the categorized keys in the desired order
+	writeKeys(valuesAtTop)
+	writeKeys(valuesMiddle)
+	writeKeys(valuesAtBottom)
+
+	fmt.Println("Dictionary organized and written to output2.txt")
+}
+
