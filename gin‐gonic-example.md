@@ -1,0 +1,19 @@
+package main
+
+import (
+	"net/http"
+	"github.com/gin-gonic/gin"
+)
+
+func main() {
+	router := gin.Default()
+	router.Static("/poems", "./assets")
+
+	router.LoadHTMLFiles("templates/favPoems.html")
+
+	router.GET("/", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "favPoems.html", nil)
+	})
+
+	router.Run(":8080")
+}
