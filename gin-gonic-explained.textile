@@ -1,0 +1,24 @@
+# HTML can be considered both static and dynamic, depending on how it's used in a web application. The classification of HTML files as static or dynamic is based on whether the content of these files changes in response to user input, server-side conditions, or other variables at the time the file is requested.
+
+Static HTML: When HTML files are served exactly as they are stored on the server without any modification, they are considered static. This means the HTML content does not change regardless of user interaction or server-side logic. In such cases, HTML files behave similarly to CSS and JavaScript files, as they are sent to the client's web browser without alterations.
+
+Dynamic HTML: However, HTML is often considered dynamic in modern web applications. This is because the content of the HTML file can be generated or modified by the server based on various factors, such as user input, data retrieved from a database, or other conditions. For example, server-side templates (like those used with Gin-Gonic, Flask, Django, etc.) allow developers to create HTML content dynamically. The HTML output is generated at runtime, with content that can change based on the context of the request.
+
+In the context of Gin-Gonic and similar web frameworks, HTML files are often loaded and served using functions like router.LoadHTMLFiles() and rendered with dynamic data passed into the template at runtime (c.HTML()). This approach allows the server to inject dynamic content into the HTML, making it a powerful tool for creating interactive and personalized web experiences.
+
+Therefore, while HTML files can be static, their ability to be dynamically generated or modified before being sent to the client makes them a versatile part of web development, bridging the gap between static assets and dynamic server-side processing.
+
+
+
+
+
+# 
+In the context of web development, files like CSS (Cascading Style Sheets) and JavaScript are considered "static" because they are not changed or processed by the server during runtime. They are sent to the client (web browser) exactly as they are stored on the server. Here's a breakdown of why these file types are static:
+
+CSS Files: CSS files define the style of your web pages including layout, colors, and fonts. These styles don't change based on user interaction or server-side processing. Once written and loaded by the browser, they apply the same styling instructions until modified by the developer.
+
+JavaScript Files: JavaScript files contain scripts that add interactivity to your web pages. While the execution of JavaScript can result in dynamic behavior on the client-side (like animations, form validations, or fetching data asynchronously), the JavaScript files themselves do not change. They are downloaded and executed by the browser in their original form.
+
+By using router.Static("/poems", "./assets") in your Gin application, you're telling Gin to serve these static files (CSS, JavaScript, images, etc.) from the ./assets directory whenever they are requested from a path that starts with /poems. This is crucial for web applications because it allows your HTML pages to reference these static resources correctly, ensuring that your web pages are styled and behave as intended.
+
+This setup separates static content (which doesn't need server-side processing) from dynamic content, optimizing resource delivery and simplifying the management of your web application's assets.
