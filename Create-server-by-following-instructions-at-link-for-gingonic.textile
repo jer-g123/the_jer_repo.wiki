@@ -1,0 +1,62 @@
+https://go.dev/doc/tutorial/web-service-gin
+
+
+[favpoems.docx](https://github.com/jer-g123/the_jer_repo/files/14186897/favpoems.docx)
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Favorite Poems</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+<body style="padding: 20px">
+<h1 class="title">Working Title</h1>
+<div class="tabContainer"> 
+      <div class="buttonContainer">
+        <button onclick="showPanel(0,'blue')">First Fig</button>
+        <button onclick="showPanel(1,'green')">Ozymandius</button>
+        <button onclick="showPanel(2,'purple')">I Met a Genius</button> 
+        <button onclick="showPanel(3,'MediumAquaMarine')">Hope...</button>
+        <button onclick="showPanel(4,'darkorchid')">1975</button>
+        <button onclick="showPanel(5,'teal')">The Fountainhead</button>
+       </div>
+       <div class="tabPanel"><strong>First Fig by Edna St Vincent Millay</strong><br><br>My candle burns at both its ends; <br> it will not last the night<br>
+        but ah, my foes, and oh, my friends, it gives a lovely light!</div>
+       <div class="tabPanel">
+        <strong>Ozymandius by Percy Blythe Shelley</strong><br><br>
+        I met a traveller from an antique land <br>
+        who said: "Two vast and trunkless legs of stone stand<br>
+        in the desert.  Near them, on the sand<br>
+        half-sunk, a shattered visage lies<br>
+        whose frown and wrinkled lip and sneer of cold command <br>
+        tell the sculpter well these passions read"<br>
+        Which yet survive, stamped on those lifeless things <br>
+        The hand that mocked them and the heart that fed<br>
+        And on the pedestal these words appear:<br>
+        <strong>I am Ozymandius, King of Kinds<br>
+        Look Upon My Works Ye Mighty and Despair</strong><br>
+        Nothing beside remains. Round the decay<br>
+        Of that colossal Wreck, Boundless and Bare<br>
+        The lone and level sands stretch far away.
+
+       </div>
+       <div class="tabPanel"><strong>I Met a Genius by Charles Bukowski</strong><br><br>I met a genius on the train today, about 8 years old<br>He sat beside me as the train came to the coast<br>We looked at the ocean and he said: "It's Not Beautiful"<br>That was the first time I realized<br>All Metaphors shot to hell<br>All those small faces looking up so beautiful and believing<br>I wish to weep but sorrow is stupid<br>I wish to believe, but belief is a graveyard.<br>We have narrowed it down to the mockingbird and the butchers knife<br>Wish Us Luck.</div>
+       <div class="tabPanel"><strong>Hope is the Thing with Feathers by Emily Dickenson</strong><br><br>Hope is the thing with feathers<br>That perches in the soul<br>It sings the tune without the words<br>and never stops, at all<br><br>Sweetest in the gale is heard<br>and strong must be the storm<br>which could abash the little bird<br>who kept so many warm<br><br>I heard it in the foreign land<br>and on the strangest sea<br>but never in extremity<br>did it ask a crumb of me.</div>
+       <div class="tabPanel"><strong>1975 by Tash Sultana</strong><br><br>Designer things and Diamond Rings<br>Sold your soul for that quick fix<br>You know we're not that different, you and me, so we sink<br>To depths we know we couldn't reach<br>And thoughts we know we shouldn't think<br>Running from secrets we know, we probably should not speak<br>And the shadows come to haunt my dreams<br>and my mouth just cannot say these things<br>but someday you will know, the things I do not show about me<br>Cus we can talk talk talk til the lights go out<br>We can dance and shout til our lungs give out<br>The moon will sweep us off our feet and into galaxies<br>In the blackened sky it makes our senses rise<br>And we convince ourselves for a moment of time<br>This is where we're meant to be when we all fall asleep<br>And we are all knee deep inside the water that is rising<br>For the tide to come and take us out to the sea<br>This is how it feels to just be free.</div>
+       <div class="tabPanel">Favorite Lines from Ayn Rand<br><br>We want to capture, in stone as others capture in music not some narrow creed, but the essence of all religion.  And what is the essence of religion? <strong>The great aspiration of the human spirit toward the highest, the noblest, the best.  The human spirit as the creator and the conqueror of the ideal.  The great life-giving force of the universe.  The heroic human spirit.</strong>
+
+<p>It was a symphony of triumph. The notes flowed up, they spoke of rising and they were the rising itself, they were the essence and the form of upward motion, they seemed to embody every human act and thought that had ascent as its motive. It was a sunburst of sound, breaking out of hiding and spreading open. It had the freedom of release and the tension of purpose. It swept space clean, and left nothing but the joy of an unobstructed effort. Only a faint echo within the sounds spoke of that from which the music had escaped, but spoke in laughing astonishment at the discovery that there was no ugliness or pain, and there never had had to be. It was the song of an immense deliverance… For just a few moments—while this lasts—it is all right to surrender completely—to forget everything and just permit yourself to feel…Let go—drop the controls—this is it. </p></div>
+       <div class="tabPanel"><table>
+        <thead>
+       </main>
+  </div>
+    <script src="FooScript.js"></script>
+  </body>
+</html>
+
