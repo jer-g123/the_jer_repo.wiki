@@ -258,6 +258,49 @@ This program illustrates the basic structure of a Go application that interacts 
 
 
 
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	array := []string{"A1", "A2", "A3", "A4", "A5", "A6", "A7"}
+	// Flags to check if A5 and A7 are present
+	foundA5 := false
+	foundA7 := false
+
+	for _, val := range array {
+		if val == "A5" {
+			foundA5 = true
+		} else if val == "A7" {
+			foundA7 = true
+		}
+	}
+
+	// Check if both A5 and A7 were found
+	if !foundA5 || !foundA7 {
+		missingVal := ""
+		if !foundA5 {
+			missingVal = "A5"
+		}
+		if !foundA7 {
+			if missingVal != "" {
+				missingVal += " and "
+			}
+			missingVal += "A7"
+		}
+		fmt.Println("error detected, val", missingVal, "not found")
+		os.Exit(1)
+	}
+
+	fmt.Println("Both A5 and A7 are present in the array.")
+}
+
+
+
+
 
 
 
