@@ -32,3 +32,21 @@ I want to do the following:
 - if key == search term, change value from false to true
 - if search term is not present, value is still false
 -- return missing search term and print
+
+
+I have the following map:
+m["a"] = true
+m["b"] = false
+
+If ANY of the values are false, I would like to terminate the program using os.Exit(1) and provide a print statement for the user fmt.Printf("key: %v not found, ending program", k).  If all values in the map are true, then I want a print statement to say fmt.Printf("all found").  I tried setting the the bools to a numeric value by initializing a variable to 0 and iterating by 1 if a false statement was found:
+
+i := 0
+for k, v := range myVals{
+if !v{
+i++
+continue}
+if i==0{
+print line success}else{
+print line failure, end program}
+
+however, this is not working.
