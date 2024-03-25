@@ -50,3 +50,32 @@ print line success}else{
 print line failure, end program}
 
 however, this is not working.
+
+
+Moving the check for `i == 1` inside your loop will not resolve the issue because the core problem lies in when and how you decide to exit the program or print messages. Your original logic checks `i` during each iteration and tries to determine if a failure message should be printed or if the program should exit, without having completed the examination of all the entries in the map.
+
+The key is to complete iterating over all entries in the map to make sure you've checked every value before deciding on the next step. The logic to exit the program or print a success/failure message should come after the loop has finished.
+
+Here's a revised understanding of how to structure your code logically:
+
+1. Iterate through all key-value pairs in the map.
+2. If a value is false (`!v`), print the failure message and exit the program immediately because you've met the condition to terminate (any value is false).
+3. If the loop completes without finding any false values, it means all values are true, so you can print the success message.
+
+Your original attempt at incrementing `i` when a false value is found and then checking `i` to determine if a failure message should be printed or the program should exit, is a step in the right direction but applied incorrectly. You were trying to use `i` to keep track of whether any false values were found, but you need to perform the check after fully iterating through the map, or you can immediately terminate upon finding a false value.
+
+Here's a simplified version that directly addresses the problem without needing an intermediary counter like `i`:
+
+```go
+for k, v := range myVals {
+    if !v {
+        fmt.Printf("key: %v not found, ending program\n", k)
+        os.Exit(1) // This exits the program immediately upon finding any false value.
+    }
+}
+
+// If the loop completes without exiting, all values are true.
+fmt.Println("all found")
+```
+
+This approach is more straightforward and efficiently achieves what you're trying to do.
