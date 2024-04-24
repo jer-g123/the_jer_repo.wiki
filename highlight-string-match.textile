@@ -7,8 +7,6 @@ If one string is longer than the other, append the extra characters wrapped in t
 
 
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
