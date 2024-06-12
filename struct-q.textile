@@ -1,0 +1,13 @@
+if I have the following:
+
+type primStruct struct { type string version string secondaryStruct []struct rice bool }
+
+type secondaryStruct struct { type string versions string Target bool moreVals []struct }
+
+and a second struct, in another file:
+
+type sumVals struct { type string version string moreVals []struct }
+
+I want to create a new variable in sumVals struct, which is identical to the Target bool in primStruct. The values for type and version are the same.
+
+How do I add the Target bool to the sumVals struct, and put it in the right order, so it is associated with the right type and version?
