@@ -11,3 +11,312 @@ type sumVals struct { type string version string moreVals []struct }
 I want to create a new variable in sumVals struct, which is identical to the Target bool in primStruct. The values for type and version are the same.
 
 How do I add the Target bool to the sumVals struct, and put it in the right order, so it is associated with the right type and version?
+
+
+package main
+
+import "fmt"
+
+// Define your structs
+type PrimaryStruct struct {
+	Type     string
+	Version  string
+	SubStructs []SubStruct
+	Rice     bool
+}
+
+type SubStruct struct {
+	Type     string
+	Versions string
+	Target   bool
+	MoreVals []struct{}
+}
+
+type SecondaryStruct struct {
+	Type     string
+	Version  string
+	MoreVals []struct{}
+}
+
+// Define the new struct which will hold the merged values
+type MergedStruct struct {
+	Type     string
+	Version  string
+	Target   bool
+	MoreVals []struct{}
+}
+
+// Function to merge values from PrimaryStruct into SecondaryStruct
+func mergeStructs(primary []PrimaryStruct, secondary []SecondaryStruct) []MergedStruct {
+	// Create a map to hold the Target values by type and version
+	targetMap := make(map[string]bool)
+	for _, ps := range primary {
+		for _, ss := range ps.SubStructs {
+			key := ss.Type + ss.Versions
+			targetMap[key] = ss.Target
+		}
+	}
+
+	// Create the new slice of MergedStruct
+	var result []MergedStruct
+	for _, sec := range secondary {
+		key := sec.Type + sec.Version
+		target := targetMap[key]
+
+		newMergedStruct := MergedStruct{
+			Type:     sec.Type,
+			Version:  sec.Version,
+			Target:   target,
+			MoreVals: sec.MoreVals,
+		}
+		result = append(result, newMergedStruct)
+	}
+
+	return result
+}
+
+func main() {
+	// Example usage
+	primaryStructs := []PrimaryStruct{
+		{
+			Type:    "A",
+			Version: "1",
+			SubStructs: []SubStruct{
+				{Type: "A", Versions: "1", Target: true},
+				{Type: "B", Versions: "2", Target: false},
+			},
+			Rice: true,
+		},
+	}
+
+	secondaryStructs := []SecondaryStruct{
+		{Type: "A", Version: "1"},
+		{Type: "B", Version: "2"},
+	}
+
+	merged := mergeStructs(primaryStructs, secondaryStructs)
+
+	// Print the result
+	for _, mergedStruct := range merged {
+		fmt.Printf("%+v\n", mergedStruct)
+	}
+}
+
+
+// Define the structs
+STRUCT PrimaryStruct {
+    STRING Type
+    STRING Version
+    LIST<SubStruct> SubStructs
+    BOOL Rice
+}
+
+STRUCT SubStruct {
+    STRING Type
+    STRING Versions
+    BOOL Target
+    LIST<Any> MoreVals
+}
+
+STRUCT SecondaryStruct {
+    STRING Type
+    STRING Version
+    LIST<Any> MoreVals
+    BOOL Target  // Add Target field
+}
+
+// Function to update SecondaryStruct with Target values from PrimaryStruct
+FUNCTION updateSecondaryStructs(primaryList, secondaryList):
+    // Create a map to hold the Target values by type and version
+    DICTIONARY targetMap
+
+    // Step 1: Populate targetMap with Target values from primaryList
+    FOR EACH primary IN primaryList:
+        FOR EACH sub IN primary.SubStructs:
+            key = sub.Type + sub.Versions
+           ​⬤
+
+
+
+package main
+
+import (
+	"fmt"
+)
+
+// Define the structs
+type PrimaryStruct struct {
+	Type       string
+	Version    string
+	SubStructs []SubStruct
+	Rice       bool
+}
+
+type SubStruct struct {
+	Type     string
+	Versions string
+	Target   bool
+	MoreVals []struct{}
+}
+
+type SecondaryStruct struct {
+	Type     string
+	Version  string
+	MoreVals []struct{}
+	Target   bool // Add Target field
+}
+
+// Function to update SecondaryStruct with Target values from PrimaryStruct
+func updateSecondaryStructs(primaryList []PrimaryStruct, secondaryList []SecondaryStruct) {
+	// Create a map to hold the Target values by type and version
+	targetMap := make(map[string]bool)
+	for _, primary := range primaryList {
+		for _, sub := range primary.SubStructs {
+			key := sub.Type + sub.Versions
+			targetMap[key] = sub.Target
+		}
+	}
+
+	// Update the Target field in secondaryList
+	for i := range secondaryList {
+		key := secondaryList[i].Type + secondaryList[i].Version
+		if target, exists := targetMap[key]; exists {
+			secondaryList[i].Target = target
+		} else {
+			secondaryList[i].Target = false // or another default value if needed
+		}
+	}
+}
+
+func main() {
+	// Example usage
+	primaryStructs := []PrimaryStruct{
+		{
+			Type:    "A",
+			Version: "1",
+			SubStructs: []SubStruct{
+				{Type: "A", Versions: "1", Target: true},
+				{Type: "B", Versions: "2", Target: false},
+			},
+			Rice: true,
+		},
+	}
+
+	secondaryStructs := []SecondaryStruct{
+		{Type: "A", Version: "1"},
+		{Type: "B", Version: "2"},
+	}
+
+	// Update the secondary structs with target values
+	updateSecondaryStructs(primaryStructs, secondaryStructs)
+
+	// Print the result
+	for _, secondaryStruct := range secondaryStructs {
+		fmt.Printf("%+v\n", secondaryStruct)
+	}
+}
+
+Yes, you can add the `Target` value directly to the `SecondaryStruct` without creating a new struct. You can achieve this by embedding the `Target` value in `SecondaryStruct` and updating it accordingly. Here’s how you can do it:
+
+1. Modify the `SecondaryStruct` to include the `Target` field.
+2. Write a function to update the `Target` field in `SecondaryStruct` based on the corresponding values in `PrimaryStruct`.
+
+Here's how you can modify the code:
+
+```go
+package main
+
+import (
+	"fmt"
+)
+
+// Define the structs
+type PrimaryStruct struct {
+	Type       string
+	Version    string
+	SubStructs []SubStruct
+	Rice       bool
+}
+
+type SubStruct struct {
+	Type     string
+	Versions string
+	Target   bool
+	MoreVals []struct{}
+}
+
+type SecondaryStruct struct {
+	Type     string
+	Version  string
+	MoreVals []struct{}
+	Target   bool // Add Target field
+}
+
+// Function to update SecondaryStruct with Target values from PrimaryStruct
+func updateSecondaryStructs(primaryList []PrimaryStruct, secondaryList []SecondaryStruct) {
+	// Create a map to hold the Target values by type and version
+	targetMap := make(map[string]bool)
+	for _, primary := range primaryList {
+		for _, sub := range primary.SubStructs {
+			key := sub.Type + sub.Versions
+			targetMap[key] = sub.Target
+		}
+	}
+
+	// Update the Target field in secondaryList
+	for i := range secondaryList {
+		key := secondaryList[i].Type + secondaryList[i].Version
+		if target, exists := targetMap[key]; exists {
+			secondaryList[i].Target = target
+		} else {
+			secondaryList[i].Target = false // or another default value if needed
+		}
+	}
+}
+
+func main() {
+	// Example usage
+	primaryStructs := []PrimaryStruct{
+		{
+			Type:    "A",
+			Version: "1",
+			SubStructs: []SubStruct{
+				{Type: "A", Versions: "1", Target: true},
+				{Type: "B", Versions: "2", Target: false},
+			},
+			Rice: true,
+		},
+	}
+
+	secondaryStructs := []SecondaryStruct{
+		{Type: "A", Version: "1"},
+		{Type: "B", Version: "2"},
+	}
+
+	// Update the secondary structs with target values
+	updateSecondaryStructs(primaryStructs, secondaryStructs)
+
+	// Print the result
+	for _, secondaryStruct := range secondaryStructs {
+		fmt.Printf("%+v\n", secondaryStruct)
+	}
+}
+```
+
+### Key Points:
+
+1. **Struct Definitions**:
+   - `PrimaryStruct` and `SubStruct` remain unchanged.
+   - `SecondaryStruct` is modified to include the `Target` field.
+
+2. **Update Function (`updateSecondaryStructs`)**:
+   - Creates a `targetMap` to store `Target` values indexed by concatenated `Type` and `Versions`.
+   - Iterates through `primaryList` to populate `targetMap`.
+   - Iterates through `secondaryList` to update the `Target` field based on the values in `targetMap`.
+
+3. **Direct Update**:
+   - The `Target` field is directly added to `SecondaryStruct` without creating a new struct.
+   - The function `updateSecondaryStructs` updates the `Target` field in place.
+
+This approach updates the existing `SecondaryStruct` with the `Target` values from `PrimaryStruct` based on matching `Type` and `Version` fields.
+
