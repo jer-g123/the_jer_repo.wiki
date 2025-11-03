@@ -1,0 +1,94 @@
+test:
+
+package utils
+
+import (
+	"testing"
+)
+
+// go test utilsparse_test.go utilsparse.go
+
+func TestUtilsParse(t *testing.T) {
+	tests := map[string]struct {
+		Lines       []string
+		findStr     string
+		ExpectedOut int
+		// ExpectedError error
+	}{
+		"SimpleTest_ReturnsExpected": {
+			[]string{"ABC: 1 2 3", "Ignore this line!"},
+			"ABC:",
+			1,
+			// nil,
+		},
+		"MultipleStrsBeforeFindStrLocated_SingleSpaceBetweenFindStrAndReturnTerm_ReturnsExpected": {
+			[]string{"blabla ignore me!", "ignore me too!", "1 2 3 DEF: GHI - * ABC: 1 2 3", "Ignore this line!"},
+			"ABC:",
+			1,
+		},
+		"NoSpaceBetweenFindStrAndTarget_ReturnsExpected": {
+			[]string{"blabla ignore me!", "ignore me too!", "ABC:1 2 3", "Ignore this line!"},
+			"ABC:",
+			1,
+		},
+		"MultipaceBetweenFindStrAndTarget_ReturnsExpected": {
+			[]string{"blabla ignore me!", "ignore me too!", "123: 456 Term2: 1111 1 1 1 ***ABC:   1 2 3", "Ignore this line!"},
+			"ABC:",
+			1,
+		},
+	}
+	for key, test := range tests {
+		out := UtilsParse(test.Lines, test.findStr)
+		if out != test.ExpectedOut {
+			t.Errorf("ERROR: %s - got: %d wanted: %d", key, out, test.ExpectedOut)
+		}
+	}
+}
+
+
+code:
+
+package utils
+
+import (
+	"testing"
+)
+
+// go test utilsparse_test.go utilsparse.go
+
+func TestUtilsParse(t *testing.T) {
+	tests := map[string]struct {
+		Lines       []string
+		findStr     string
+		ExpectedOut int
+		// ExpectedError error
+	}{
+		"SimpleTest_ReturnsExpected": {
+			[]string{"ABC: 1 2 3", "Ignore this line!"},
+			"ABC:",
+			1,
+			// nil,
+		},
+		"MultipleStrsBeforeFindStrLocated_SingleSpaceBetweenFindStrAndReturnTerm_ReturnsExpected": {
+			[]string{"blabla ignore me!", "ignore me too!", "1 2 3 DEF: GHI - * ABC: 1 2 3", "Ignore this line!"},
+			"ABC:",
+			1,
+		},
+		"NoSpaceBetweenFindStrAndTarget_ReturnsExpected": {
+			[]string{"blabla ignore me!", "ignore me too!", "ABC:1 2 3", "Ignore this line!"},
+			"ABC:",
+			1,
+		},
+		"MultipaceBetweenFindStrAndTarget_ReturnsExpected": {
+			[]string{"blabla ignore me!", "ignore me too!", "123: 456 Term2: 1111 1 1 1 ***ABC:   1 2 3", "Ignore this line!"},
+			"ABC:",
+			1,
+		},
+	}
+	for key, test := range tests {
+		out := UtilsParse(test.Lines, test.findStr)
+		if out != test.ExpectedOut {
+			t.Errorf("ERROR: %s - got: %d wanted: %d", key, out, test.ExpectedOut)
+		}
+	}
+}
